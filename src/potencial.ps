@@ -409,7 +409,7 @@
   /SR 1 0.5 argnum def /SA 2 90 argnum def
   SR 0 lt SR 0.999 gt or { (r deve estar em [0, 0.999]) erro } if
   SA 0 lt SA 180 gt or { (alfa deve estar em [0, 180] graus) erro } if
-  (P\(sair pelo arco [-alfa, alfa\]\) = ) SR SA probSaida linha6
+  (P\(sair pelo arco [-alfa, alfa]\) = ) SR SA probSaida linha6
   (P\(sair pelo arco complementar\)  = ) 1 SR SA probSaida sub linha6
 } def
 
