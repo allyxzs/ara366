@@ -558,3 +558,265 @@
   (<circle cx="575" cy=") diz 392 0.5 0 nucleoPoisson 45 mul sub fmt2
   (" r="4" fill="#222"/>) diz nl
   (<text x="584" y="252" font-family="monospace" font-size="12" fill="#222">P\(0.5, 0\) = 3</text>) diz nl
+  (<text x="56" y="444" font-family="monospace" font-size="10" fill="#777">ARA 366 · POSTSCRIPT · ALLYXZS · FOLHA 01 · REGISTRO CMYK</text>) diz nl
+  (</svg>) diz nl
+} def
+
+% ---- página HTML gerada pelo núcleo (prova de prelo)
+% O despachante web só entrega esta página; os números da tabela e
+% os valores iniciais dos formulários são calculados aqui.
+/pagina {
+  15 1 0 resolver estatisticas
+  /PCENTRO ECENTRO def /PVALOR 0.5 0.75 celXY def /PIT GIT def
+  (<!DOCTYPE html>) diz nl
+  (<html lang="pt-BR"><head><meta charset="utf-8">) diz nl
+  (<meta name="viewport" content="width=device-width, initial-scale=1">) diz nl
+  (<title>ARA 366 — Teoria do potencial</title>) diz nl
+  (<style>) diz nl
+  (body{margin:0;background:#ddd3ba;font-family:Georgia,serif;color:#222}) diz nl
+  (.folha{max-width:880px;margin:28px auto;background:#f7f2e2;border:1px solid #999;padding:34px 42px 40px;position:relative}) diz nl
+  (.corte{position:absolute;font-family:monospace;color:#666;font-size:18px}) diz nl
+  (.cmyk{display:flex;gap:2px;margin:0 0 18px}) diz nl
+  (.cmyk div{height:12px;flex:1}) diz nl
+  (h1{font-size:40px;margin:6px 0 2px;font-weight:normal}) diz nl
+  (.slogan{font-style:italic;font-size:19px;margin:0 0 4px}) diz nl
+  (.linha{font-family:monospace;font-size:11px;letter-spacing:2px;color:#555;text-transform:uppercase}) diz nl
+  (hr{border:0;border-top:2px solid #222;margin:18px 0}) diz nl
+  (h2{font-size:21px;font-weight:normal;border-bottom:1px solid #999;padding-bottom:4px}) diz nl
+  (table{border-collapse:collapse;width:100%;font-size:15px}) diz nl
+  (td,th{border-bottom:1px solid #ccc;padding:6px 8px;text-align:left}) diz nl
+  (td.n{font-family:monospace;text-align:right}) diz nl
+  (form{border:1px solid #999;padding:14px 16px;margin:12px 0;background:#fbf7ea}) diz nl
+  (label{font-family:monospace;font-size:12px;display:inline-block;margin:4px 10px 4px 0}) diz nl
+  (input{font-family:monospace;padding:5px;border:1px solid #888;background:#fff;width:90px}) diz nl
+  (button{font-family:monospace;background:#222;color:#f7f2e2;border:0;padding:7px 16px;cursor:pointer}) diz nl
+  (.nota{font-size:14px;color:#444}) diz nl
+  (img{max-width:100%;border:1px solid #999}) diz nl
+  (</style></head><body><main class="folha">) diz nl
+  (<span class="corte" style="top:6px;left:10px">+</span>) diz nl
+  (<span class="corte" style="top:6px;right:10px">+</span>) diz nl
+  (<span class="corte" style="bottom:6px;left:10px">+</span>) diz nl
+  (<span class="corte" style="bottom:6px;right:10px">+</span>) diz nl
+  (<div class="cmyk"><div style="background:#00a3c8"></div><div style="background:#d6006d"></div><div style="background:#f2c200"></div><div style="background:#222"></div></div>) diz nl
+  (<p class="linha">Prova de prelo · folha 01 · registro CMYK · allyxzs</p>) diz nl
+  (<h1>ARA 366</h1>) diz nl
+  (<p class="slogan">O equilíbrio desenha</p>) diz nl
+  (<p class="linha">Teoria do potencial em PostScript</p>) diz nl
+  (<hr>) diz nl
+  (<p>Uma função harmônica é uma membrana em equilíbrio: em cada ponto ela vale a média dos vizinhos. Desta única regra saem o princípio do máximo, o valor médio, o núcleo de Poisson do disco, a função de Green, a capacidade e até a probabilidade de um movimento browniano sair por um arco da fronteira. Tudo calculado em PostScript, a linguagem que nasceu para descrever a página impressa.</p>) diz nl
+  (<img src="/api/grafico.svg" alt="Grade harmônica e núcleo de Poisson">) diz nl
+  (<h2>Resultados da prova \(calculados ao servir a página\)</h2>) diz nl
+  (<table>) diz nl
+  (<tr><th>Grandeza</th><th>Valor</th></tr>) diz nl
+  (<tr><td>Centro da harmônica 15x15 \(topo=1\)</td><td class="n">) diz PCENTRO fmt6 (</td></tr>) diz nl
+  (<tr><td>Valor em \(0.5, 0.75\)</td><td class="n">) diz PVALOR fmt6 (</td></tr>) diz nl
+  (<tr><td>Iterações SOR até convergir</td><td class="n">) diz PIT fmt0 (</td></tr>) diz nl
+  (<tr><td>Núcleo de Poisson P\(0.5, 0 graus\)</td><td class="n">) diz 0.5 0 nucleoPoisson fmt6 (</td></tr>) diz nl
+  (<tr><td>Green G\(0; w=0.5\) = ln 2</td><td class="n">) diz 0 0 0.5 0 greenDisco fmt6 (</td></tr>) diz nl
+  (<tr><td>Capacidade do anel 1 &lt; r &lt; 2</td><td class="n">) diz 1 2 capAnel fmt6 (</td></tr>) diz nl
+  (<tr><td>P\(sair pelo arco de +-90 graus, r=0.5\)</td><td class="n">) diz 0.5 90 probSaida fmt6 (</td></tr>) diz nl
+  (<tr><td>Jogador i=5, N=10, p=0.6: sucesso</td><td class="n">) diz 5 10 0.6 probJogador fmt6 (</td></tr>) diz nl
+  (</table>) diz nl
+  (<h2>Calculadoras \(API JSON\)</h2>) diz nl
+  (<form action="/api/harmonica" method="get"><strong>Harmônica discreta</strong><br>) diz nl
+  (<label>grade n ímpar <input name="n" value="15"></label><button>calcular</button></form>) diz nl
+  (<form action="/api/poisson" method="get"><strong>Núcleo de Poisson</strong><br>) diz nl
+  (<label>r <input name="r" value="0.5"></label><label>theta graus <input name="theta" value="0"></label><button>calcular</button></form>) diz nl
+  (<form action="/api/green" method="get"><strong>Função de Green do disco</strong><br>) diz nl
+  (<label>x <input name="x" value="0"></label><label>y <input name="y" value="0"></label><label>a <input name="a" value="0.5"></label><label>b <input name="b" value="0"></label><button>calcular</button></form>) diz nl
+  (<form action="/api/capacidade" method="get"><strong>Capacidade do anel</strong><br>) diz nl
+  (<label>a <input name="a" value="1"></label><label>b <input name="b" value="2"></label><button>calcular</button></form>) diz nl
+  (<form action="/api/saida" method="get"><strong>Saída browniana pelo arco</strong><br>) diz nl
+  (<label>r <input name="r" value="0.5"></label><label>alfa graus <input name="alfa" value="90"></label><button>calcular</button></form>) diz nl
+  (<form action="/api/jogador" method="get"><strong>Ruína do jogador</strong><br>) diz nl
+  (<label>i <input name="i" value="5"></label><label>N <input name="N" value="10"></label><label>p <input name="p" value="0.6"></label><button>calcular</button></form>) diz nl
+  (<p class="nota">Servidor local, só em 127.0.0.1, porta 3660. O PostScript não tem sockets: um despachante mínimo em Python valida os parâmetros e entrega as respostas calculadas por este núcleo. Reais em PostScript têm precisão simples, cerca de 7 dígitos.</p>) diz nl
+  (<hr>) diz nl
+  (<p class="linha">ARA 366 · PostScript · allyxzs · MIT</p>) diz nl
+  (</main></body></html>) diz nl
+} def
+
+% ---- testes internos (âncoras conferidas antes em Python)
+/Ttotal 0 def /Tfalhas 0 def
+/confere { % (nome) obtido esperado tol --
+  8 dict begin
+    /tol exch def /esp exch def /obt exch def /nome exch def
+    userdict /Ttotal Ttotal 1 add put
+    obt esp sub abs tol gt {
+      userdict /Tfalhas Tfalhas 1 add put
+      (FALHOU: ) print nome print ( obtido=) print obt fmt6
+      ( esperado=) print esp fmt6 nl
+    } if
+  end
+} def
+/confereBool { % (nome) condicao --
+  6 dict begin
+    /cond exch def /nome exch def
+    userdict /Ttotal Ttotal 1 add put
+    cond not {
+      userdict /Tfalhas Tfalhas 1 add put
+      (FALHOU: ) print nome print nl
+    } if
+  end
+} def
+/testes {
+  /Ttotal 0 def /Tfalhas 0 def
+  % harmônicas clássicas
+  (uQuad(1,0)=1) 1 0 uQuad 1 0.000001 confere
+  (uQuad(0.5,0.5)=0) 0.5 0.5 uQuad 0 0.000001 confere
+  (uQuad(0.3,0.7)=-0.4) 0.3 0.7 uQuad -0.4 0.00001 confere
+  (lapDisc uQuad=0) 0.3 0.7 0.05 /uQuad load lapDisc 0 0.0001 confere
+  (uExp(0,0)=1) 0 0 uExp 1 0.000001 confere
+  (uExp(1,0)=e) 1 0 uExp EULER 0.00001 confere
+  (uExp(0.5,0.5)) 0.5 0.5 uExp 1.446889 0.00001 confere
+  (lapDisc uExp~0) 0.5 0.5 0.05 /uExp load lapDisc 0.000603 0.0004 confere
+  (uLog(1,0)=0) 1 0 uLog 0 0.000001 confere
+  (uLog(e,0)=1) EULER 0 uLog 1 0.00001 confere
+  (lapDisc uLog~0) 1 0 0.05 /uLog load lapDisc -0.0025 0.0005 confere
+  % valor médio
+  (media circulo uQuad) 0.2 0.1 0.5 /uQuad load mediaCirculo
+    0.03 0.00001 confere
+  (media circulo uExp centro 0) 0 0 0.5 /uExp load mediaCirculo
+    1 0.00001 confere
+  (media circulo uLog centro (1,0)) 1 0 0.5 /uLog load mediaCirculo
+    0 0.00001 confere
+  % núcleo de Poisson
+  (P(0,37)=1) 0 37 nucleoPoisson 1 0.000001 confere
+  (P(0.5,0)=3) 0.5 0 nucleoPoisson 3 0.00001 confere
+  (P(0.5,90)=0.6) 0.5 90 nucleoPoisson 0.6 0.00001 confere
+  (P(0.5,180)=1/3) 0.5 180 nucleoPoisson 0.333333 0.00001 confere
+  (P(0.9,0)=19) 0.9 0 nucleoPoisson 19 0.001 confere
+  (P(0.9,180)) 0.9 180 nucleoPoisson 0.052632 0.00001 confere
+  (media P(0.5)=1) 0.5 mediaNucleo 1 0.00001 confere
+  (media P(0.9)=1) 0.9 mediaNucleo 1 0.0001 confere
+  (extensao cos r=0.5 th=0) 0.5 0 extensaoCos 0.5 0.00001 confere
+  (extensao cos r=0.5 th=90) 0.5 90 extensaoCos 0 0.00001 confere
+  (extensao cos r=0) 0 30 extensaoCos 0 0.00001 confere
+  (extensao cos r=0.25 th=180) 0.25 180 extensaoCos -0.25 0.00001 confere
+  % Green e fundamental
+  (G(0;0.5)=ln2) 0 0 0.5 0 greenDisco 0.693147 0.00001 confere
+  (G simetria) 0.5 0 0 0 greenDisco 0.693147 0.00001 confere
+  (G fronteira z=1) 1 0 0.5 0 greenDisco 0 0.00001 confere
+  (G fronteira z=i) 0 1 0.5 0 greenDisco 0 0.00001 confere
+  (G(0.5;0.5i)) 0.5 0 0 0.5 greenDisco 0.376886 0.00001 confere
+  (G positiva no interior) 0.2 0.3 -0.4 0.1 greenDisco 0 gt confereBool
+  (Phi(0.5)) 0.5 fundamental 0.110318 0.00001 confere
+  (Phi(1)=0) 1 fundamental 0 0.000001 confere
+  (Phi(2)) 2 fundamental -0.110318 0.00001 confere
+  (Phi(e)=-1/2pi) EULER fundamental -0.159155 0.00001 confere
+  (dipolo origem=0) 0 0 potDipolo 0 0.00001 confere
+  (dipolo (-0.25,0)) -0.25 0 potDipolo 0.174850 0.00001 confere
+  (dipolo (0.25,0)) 0.25 0 potDipolo -0.174850 0.00001 confere
+  (dipolo (0,1)=0) 0 1 potDipolo 0 0.00001 confere
+  % capacidade
+  (cap anel 1-2) 1 2 capAnel 9.064720 0.0001 confere
+  (cap anel 1-e=2pi) 1 EULER capAnel 6.283185 0.0001 confere
+  (cap anel 0.5-1 igual) 0.5 1 capAnel 9.064720 0.0001 confere
+  (pot anel raiz2=0.5) 1 2 2 sqrt potAnel 0.5 0.00001 confere
+  (pot anel em a=0) 1 2 1 potAnel 0 0.000001 confere
+  (pot anel em b=1) 1 2 2 potAnel 1 0.000001 confere
+  % saída browniana
+  (saida r=0 alfa=90) 0 90 probSaida 0.5 0.00001 confere
+  (saida alfa=180) 0.5 180 probSaida 1 0.00001 confere
+  (saida alfa=0) 0.5 0 probSaida 0 0.00001 confere
+  (saida r=0.5 alfa=90) 0.5 90 probSaida 0.795167 0.00001 confere
+  (saida r=0.5 alfa=60=2/3) 0.5 60 probSaida 0.666667 0.00001 confere
+  (saida r=0.5 alfa=120) 0.5 120 probSaida 0.878962 0.00001 confere
+  (saida r=0.9 alfa=30) 0.9 30 probSaida 0.876525 0.00001 confere
+  (saida cresce com r) 0.9 60 probSaida 0.1 60 probSaida gt confereBool
+  % jogador
+  (jogador justo 5/10) 5 10 0.5 probJogador 0.5 0.00001 confere
+  (jogador justo 3/10) 3 10 0.5 probJogador 0.3 0.00001 confere
+  (jogador p=0.6) 5 10 0.6 probJogador 0.883636 0.00001 confere
+  (jogador p=0.4) 5 10 0.4 probJogador 0.116364 0.00001 confere
+  (jogador simetria soma 1)
+    5 10 0.6 probJogador 5 10 0.4 probJogador add 1 0.00001 confere
+  (jogador i=0) 0 10 0.6 probJogador 0 0.00001 confere
+  (jogador i=N) 10 10 0.6 probJogador 1 0.00001 confere
+  (duracao justo=25) 5 10 0.5 durJogador 25 0.0001 confere
+  (duracao p=0.6) 5 10 0.6 durJogador 19.181818 0.0001 confere
+  (duracao p=0.4 igual) 5 10 0.4 durJogador 19.181818 0.0001 confere
+  (duracao i=3 p=0.6) 3 10 0.6 durJogador 20.806118 0.0001 confere
+  % grade harmônica 7x7
+  7 1 0 resolver estatisticas
+  (grade7 centro=0.25) ECENTRO 0.25 0.00001 confere
+  (grade7 (0.5,0.75)) 0.5 0.75 celXY 0.536080 0.0001 confere
+  (grade7 (0.5,0.25)) 0.5 0.25 celXY 0.096273 0.0001 confere
+  (grade7 maximo<1) EMAX 1 lt confereBool
+  (grade7 minimo>0) EMIN 0 gt confereBool
+  (grade7 residuo pequeno) ERES 0.00001 lt confereBool
+  (grade7 simetria x) 0.25 0.5 celXY 0.75 0.5 celXY 0.00001 confere
+  (grade7 valor medio discreto)
+    6 4 cel 5 4 cel 7 4 cel add 6 3 cel add 6 5 cel add 4 div
+    0.00001 confere
+  (grade7 coluna central crescente)
+    0.5 0.75 celXY 0.5 0.5 celXY gt
+    0.5 0.5 celXY 0.5 0.25 celXY gt and confereBool
+  % grade harmônica 15x15
+  15 1 0 resolver estatisticas
+  (grade15 centro=0.25) ECENTRO 0.25 0.00001 confere
+  (grade15 (0.5,0.75)) 0.5 0.75 celXY 0.539325 0.0001 confere
+  (grade15 (0.25,0.5)) 0.25 0.5 celXY 0.182516 0.0001 confere
+  (grade15 maximo<1) EMAX 1 lt confereBool
+  (grade15 minimo>0) EMIN 0 gt confereBool
+  (grade15 residuo pequeno) ERES 0.00001 lt confereBool
+  % equação de Poisson
+  7 0 1 8 div dup mul 4 div resolver estatisticas
+  (poisson eq grade7 centro) ECENTRO 0.072783 0.0001 confere
+  15 0 1 16 div dup mul 4 div resolver estatisticas
+  (poisson eq grade15 centro) ECENTRO 0.073446 0.0001 confere
+  (poisson eq simetria) 0.25 0.5 celXY 0.5 0.25 celXY 0.00001 confere
+  (poisson eq centro e maximo) ECENTRO EMAX 0.00001 confere
+  31 0 1 32 div dup mul 4 div resolver estatisticas
+  (poisson eq grade31 centro) ECENTRO 0.073615 0.0001 confere
+  % autovalor discreto
+  (lambda1 grade15) 15 lambda1 19.675873 0.001 confere
+  (lambda1 grade7) 7 lambda1 19.486840 0.001 confere
+  (lambda1 perto de 2pi^2)
+    31 lambda1 PI dup mul 2 mul sub abs 0.1 lt confereBool
+
+  Ttotal Tfalhas sub fmt0 (/) diz Ttotal fmt0
+  ( testes passaram) diz nl
+  Tfalhas 0 gt { sair1 } if
+} def
+
+% ---- uso e despachante
+/uso {
+  (Uso: ./bin/ara366 <comando> [argumentos]) diz nl
+  (  demo                      demonstração determinística) diz nl
+  (  harmonica [n]             grade harmônica \(n ímpar, 3..31\)) diz nl
+  (  laplaciano [x y]          harmônicas clássicas e laplaciano) diz nl
+  (  poisson [r theta]         núcleo de Poisson do disco) diz nl
+  (  green [x y a b]           função de Green do disco) diz nl
+  (  capacidade [a b]          capacidade do anel) diz nl
+  (  saida [r alfa]            saída browniana pelo arco) diz nl
+  (  jogador [i N p]           ruína do jogador) diz nl
+  (  grafico                   grafico.svg \(prova de prelo\)) diz nl
+  (  pagina                    página HTML da prova) diz nl
+  (  serve [--port 3660]       servidor local 127.0.0.1:3660) diz nl
+  (  test                      testes internos) diz nl
+  (  --version                 versão) diz nl
+} def
+
+systemdict /Comando known not { uso flush quit } if
+/CMD Comando def
+CMD (--version) eq CMD (version) eq or { (ARA 366 1.0.0) diz nl flush quit } if
+CMD (--help) eq CMD (help) eq or CMD (-h) eq or { uso flush quit } if
+CMD (demo) eq { demo flush quit } if
+CMD (test) eq { testes flush quit } if
+CMD (harmonica) eq { cmdHarmonica flush quit } if
+CMD (laplaciano) eq { cmdLaplaciano flush quit } if
+CMD (poisson) eq { cmdPoisson flush quit } if
+CMD (green) eq { cmdGreen flush quit } if
+CMD (capacidade) eq { cmdCapacidade flush quit } if
+CMD (saida) eq { cmdSaida flush quit } if
+CMD (jogador) eq { cmdJogador flush quit } if
+CMD (grafico) eq { grafico flush quit } if
+CMD (pagina) eq { pagina flush quit } if
+CMD (api-harmonica) eq { cmdApiHarmonica flush quit } if
+CMD (api-poisson) eq { cmdApiPoisson flush quit } if
+CMD (api-green) eq { cmdApiGreen flush quit } if
+CMD (api-capacidade) eq { cmdApiCapacidade flush quit } if
+CMD (api-saida) eq { cmdApiSaida flush quit } if
+CMD (api-jogador) eq { cmdApiJogador flush quit } if
+(comando desconhecido: ) print CMD print nl uso sair1
