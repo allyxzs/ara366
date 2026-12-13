@@ -277,3 +277,284 @@
   dup 3 lt 1 index 31 gt or 1 index 2 mod 0 eq or
     { pop (grade n deve ser ímpar entre 3 e 31) erro } if
 } def
+
+% ---- demo determinística
+/demo {
+  (ARA 366 — Teoria do potencial em PostScript) diz nl
+  (O equilíbrio desenha) diz nl nl
+
+  15 1 0 resolver estatisticas
+  (== Harmônica discreta: topo=1, lados=0, grade 15x15 ==) diz nl
+  (centro \(0.5, 0.5\)              = ) ECENTRO linha6
+  (valor em \(0.5, 0.75\)           = ) 0.5 0.75 celXY linha6
+  (valor em \(0.25, 0.5\)           = ) 0.25 0.5 celXY linha6
+  (máximo interior                = ) EMAX linha6
+  (mínimo interior                = ) EMIN linha6
+  (resíduo máximo |u - média|     = ) ERES linha6
+  (iterações SOR                  = ) GIT linha0
+  (princípio do máximo: 0 < u < 1 no interior, centro = 1/4) diz nl nl
+
+  (== Laplaciano e valor médio ==) diz nl
+  (u = x^2 - y^2 em \(1, 0\)        = ) 1 0 uQuad linha6
+  (laplaciano discreto \(h=0.05\)   = )
+    0.3 0.7 0.05 /uQuad load lapDisc linha6
+  (u = e^x cos y em \(0.5, 0.5\)    = ) 0.5 0.5 uExp linha6
+  (laplaciano discreto \(h=0.05\)   = )
+    0.5 0.5 0.05 /uExp load lapDisc linha6
+  (u = ln r em \(1, 0\)             = ) 1 0 uLog linha6
+  (laplaciano discreto \(h=0.05\)   = )
+    1 0 0.05 /uLog load lapDisc linha6
+  (média de x^2-y^2 no círculo r=0.5 em \(0.2, 0.1\) = )
+    0.2 0.1 0.5 /uQuad load mediaCirculo linha6
+  (valor no centro                = ) 0.2 0.1 uQuad linha6 nl
+
+  (== Núcleo de Poisson do disco ==) diz nl
+  (P\(0.5, 0 graus\)                 = ) 0.5 0 nucleoPoisson linha6
+  (P\(0.5, 90 graus\)                = ) 0.5 90 nucleoPoisson linha6
+  (P\(0.5, 180 graus\)               = ) 0.5 180 nucleoPoisson linha6
+  (P\(0, qualquer ângulo\)           = ) 0 37 nucleoPoisson linha6
+  (média de P\(0.5, .\) no círculo   = ) 0.5 mediaNucleo linha6
+  (extensão de cos\(theta\) em r=0.5, theta=0 = )
+    0.5 0 extensaoCos linha6 nl
+
+  (== Green, fundamental e capacidade ==) diz nl
+  (G\(0; w=0.5\) = ln 2              = ) 0 0 0.5 0 greenDisco linha6
+  (G na fronteira \(z=1; w=0.5\)     = ) 1 0 0.5 0 greenDisco linha6
+  (Phi\(0.5\) = -ln\(0.5\)/\(2 pi\)     = ) 0.5 fundamental linha6
+  (capacidade do anel 1 < r < 2   = ) 1 2 capAnel linha6
+  (capacidade log do disco R=2    = ) 2 linha6
+  (potencial do anel em r=raiz\(2\) = ) 1 2 2 sqrt potAnel linha6 nl
+
+  (== Saída browniana e ruína do jogador ==) diz nl
+  (P\(sair pelo arco +-90 graus | r=0.5\) = ) 0.5 90 probSaida linha6
+  (P\(sair pelo arco +-60 graus | r=0.5\) = ) 0.5 60 probSaida linha6
+  (jogador i=5, N=10, p=0.6: sucesso = ) 5 10 0.6 probJogador linha6
+  (jogador i=5, N=10, p=0.6: duração = ) 5 10 0.6 durJogador linha6
+  (jogador justo p=0.5: sucesso   = ) 5 10 0.5 probJogador linha6
+  (jogador justo p=0.5: duração   = ) 5 10 0.5 durJogador linha6 nl
+
+  (== Equação de Poisson: -Delta u = 1, fronteira 0 ==) diz nl
+  7 0 1 8 div dup mul 4 div resolver estatisticas
+  (centro, grade 7x7              = ) ECENTRO linha6
+  15 0 1 16 div dup mul 4 div resolver estatisticas
+  (centro, grade 15x15            = ) ECENTRO linha6
+  31 0 1 32 div dup mul 4 div resolver estatisticas
+  (centro, grade 31x31            = ) ECENTRO linha6
+  (o centro cresce para o valor contínuo ao refinar) diz nl
+} def
+
+% ---- comandos humanos
+/cmdHarmonica {
+  1 15 argint validaGrade 1 0 resolver estatisticas
+  (harmônica discreta, grade ) diz GN fmt0 (x) diz GN fmt0
+  ( \(topo=1, lados=0\)) diz nl
+  (centro                         = ) ECENTRO linha6
+  (valor em \(0.5, 0.75\)           = ) 0.5 0.75 celXY linha6
+  (máximo interior                = ) EMAX linha6
+  (mínimo interior                = ) EMIN linha6
+  (resíduo máximo                 = ) ERES linha6
+  (iterações SOR                  = ) GIT linha0
+} def
+/cmdLaplaciano {
+  /LX 1 0.5 argnum def /LY 2 0.5 argnum def
+  (u = x^2 - y^2                  = ) LX LY uQuad linha6
+  (laplaciano discreto \(h=0.05\)   = )
+    LX LY 0.05 /uQuad load lapDisc linha6
+  (u = e^x cos y                  = ) LX LY uExp linha6
+  (laplaciano discreto \(h=0.05\)   = )
+    LX LY 0.05 /uExp load lapDisc linha6
+  LX LY hipot 0.01 gt {
+    (u = ln r                       = ) LX LY uLog linha6
+    (laplaciano discreto \(h=0.05\)   = )
+      LX LY 0.05 /uLog load lapDisc linha6
+  } if
+} def
+/cmdPoisson {
+  /PR 1 0.5 argnum def /PT 2 0 argnum def
+  PR 0 lt PR 0.999 gt or { (r deve estar em [0, 0.999]) erro } if
+  (núcleo de Poisson P\(r, theta\)   = ) PR PT nucleoPoisson linha6
+  (densidade de saída P/\(2 pi\)    = )
+    PR PT nucleoPoisson PI 2 mul div linha6
+  (média de P no círculo          = ) PR mediaNucleo linha6
+  (extensão de cos\(theta\)         = ) PR PT extensaoCos linha6
+} def
+/cmdGreen {
+  /GX 1 0 argnum def /GY 2 0 argnum def
+  /GA 3 0.5 argnum def /GB 4 0 argnum def
+  GA GB hipot 1 ge { (w deve estar dentro do disco unitário) erro } if
+  GX GY hipot 1 gt { (z deve estar no disco unitário fechado) erro } if
+  GX GA sub GY GB sub hipot 0.0001 lt
+    { (z e w devem ser distintos) erro } if
+  (G\(z, w\) do disco               = ) GX GY GA GB greenDisco linha6
+  (distância |z - w|              = ) GX GA sub GY GB sub hipot linha6
+  (fundamental Phi\(|z-w|\)         = )
+    GX GA sub GY GB sub hipot fundamental linha6
+} def
+/cmdCapacidade {
+  /CA 1 1 argnum def /CB 2 2 argnum def
+  CA 0 le CB CA le or { (é preciso 0 < a < b) erro } if
+  (capacidade do anel a < r < b   = ) CA CB capAnel linha6
+  (capacidade log do disco R=b    = ) CB linha6
+  (potencial em r=raiz\(a b\)       = ) CA CB CA CB mul sqrt potAnel linha6
+} def
+/cmdJogador {
+  /JI 1 5 argnum def /JN 2 10 argnum def /JP 3 0.6 argnum def
+  JP 0 le JP 1 ge or { (p deve estar em \(0, 1\)) erro } if
+  JI 0 lt JI JN gt or JN 1 lt or { (é preciso 0 <= i <= N, N >= 1) erro } if
+  (probabilidade de sucesso       = ) JI JN JP probJogador linha6
+  (probabilidade de ruína         = ) 1 JI JN JP probJogador sub linha6
+  (duração esperada               = ) JI JN JP durJogador linha6
+} def
+/cmdSaida {
+  /SR 1 0.5 argnum def /SA 2 90 argnum def
+  SR 0 lt SR 0.999 gt or { (r deve estar em [0, 0.999]) erro } if
+  SA 0 lt SA 180 gt or { (alfa deve estar em [0, 180] graus) erro } if
+  (P\(sair pelo arco [-alfa, alfa\]\) = ) SR SA probSaida linha6
+  (P\(sair pelo arco complementar\)  = ) 1 SR SA probSaida sub linha6
+} def
+
+% ---- API JSON (uma linha; números com 6 casas)
+/cmdApiHarmonica {
+  1 15 argint validaGrade 1 0 resolver estatisticas
+  ({"n":) diz GN fmt0
+  (,"centro":) diz ECENTRO fmt6
+  (,"valor_050_075":) diz 0.5 0.75 celXY fmt6
+  (,"maximo_interior":) diz EMAX fmt6
+  (,"minimo_interior":) diz EMIN fmt6
+  (,"residuo_maximo":) diz ERES fmt6
+  (,"iteracoes_sor":) diz GIT fmt0
+  (}) diz nl
+} def
+/cmdApiPoisson {
+  /PR 1 0.5 argnum def /PT 2 0 argnum def
+  PR 0 lt PR 0.999 gt or { (r deve estar em [0, 0.999]) erro } if
+  ({"r":) diz PR fmt6
+  (,"theta_graus":) diz PT fmt6
+  (,"nucleo":) diz PR PT nucleoPoisson fmt6
+  (,"densidade":) diz PR PT nucleoPoisson PI 2 mul div fmt6
+  (,"media_no_circulo":) diz PR mediaNucleo fmt6
+  (,"extensao_cos":) diz PR PT extensaoCos fmt6
+  (}) diz nl
+} def
+/cmdApiGreen {
+  /GX 1 0 argnum def /GY 2 0 argnum def
+  /GA 3 0.5 argnum def /GB 4 0 argnum def
+  GA GB hipot 1 ge { (w deve estar dentro do disco unitário) erro } if
+  GX GY hipot 1 gt { (z deve estar no disco unitário fechado) erro } if
+  GX GA sub GY GB sub hipot 0.0001 lt
+    { (z e w devem ser distintos) erro } if
+  ({"green":) diz GX GY GA GB greenDisco fmt6
+  (,"distancia":) diz GX GA sub GY GB sub hipot fmt6
+  (,"fundamental":) diz GX GA sub GY GB sub hipot fundamental fmt6
+  (}) diz nl
+} def
+/cmdApiJogador {
+  /JI 1 5 argnum def /JN 2 10 argnum def /JP 3 0.6 argnum def
+  JP 0 le JP 1 ge or { (p deve estar em \(0, 1\)) erro } if
+  JI 0 lt JI JN gt or JN 1 lt or { (é preciso 0 <= i <= N, N >= 1) erro } if
+  ({"i":) diz JI fmt6
+  (,"N":) diz JN fmt6
+  (,"p":) diz JP fmt6
+  (,"sucesso":) diz JI JN JP probJogador fmt6
+  (,"ruina":) diz 1 JI JN JP probJogador sub fmt6
+  (,"duracao_esperada":) diz JI JN JP durJogador fmt6
+  (}) diz nl
+} def
+/cmdApiCapacidade {
+  /CA 1 1 argnum def /CB 2 2 argnum def
+  CA 0 le CB CA le or { (é preciso 0 < a < b) erro } if
+  ({"a":) diz CA fmt6
+  (,"b":) diz CB fmt6
+  (,"capacidade_anel":) diz CA CB capAnel fmt6
+  (,"capacidade_log_disco":) diz CB fmt6
+  (,"potencial_raiz_ab":) diz CA CB CA CB mul sqrt potAnel fmt6
+  (}) diz nl
+} def
+/cmdApiSaida {
+  /SR 1 0.5 argnum def /SA 2 90 argnum def
+  SR 0 lt SR 0.999 gt or { (r deve estar em [0, 0.999]) erro } if
+  SA 0 lt SA 180 gt or { (alfa deve estar em [0, 180] graus) erro } if
+  ({"r":) diz SR fmt6
+  (,"alfa_graus":) diz SA fmt6
+  (,"probabilidade_arco":) diz SR SA probSaida fmt6
+  (,"probabilidade_complemento":) diz 1 SR SA probSaida sub fmt6
+  (}) diz nl
+} def
+
+% ---- grafico.svg gerado pelo núcleo: prova de prelo
+% Esquerda: grade harmônica 15x15 (topo=1) em 11 tons de tinta.
+% Direita: núcleo de Poisson P(0.5, theta). Marcas de corte e de
+% registro CMYK, papel jornal — a identidade da gráfica offset.
+/paleta [
+  (#f7f2e2) (#e9e2c6) (#d3dfd2) (#aed0d6) (#82b7cb) (#5d9dc2)
+  (#4a7fb0) (#585fa3) (#7a4a92) (#a03a76) (#c1275a)
+] def
+/marcaCorte { % x y dx dy --
+  8 dict begin
+    /dy exch def /dx exch def /y exch def /x exch def
+    (<path d="M) diz x fmt0 ( ) diz y fmt0 ( h) diz dx fmt0
+    ( M) diz x fmt0 ( ) diz y fmt0 ( v) diz dy fmt0
+    (" stroke="#333" stroke-width="1" fill="none"/>) diz nl
+  end
+} def
+/registro { % x y --
+  6 dict begin
+    /y exch def /x exch def
+    (<g stroke="#333" fill="none"><circle cx=") diz x fmt0
+    (" cy=") diz y fmt0 (" r="7"/><path d="M) diz x 11 sub fmt0
+    ( ) diz y fmt0 ( H) diz x 11 add fmt0 ( M) diz x fmt0 ( ) diz
+    y 11 sub fmt0 ( V) diz y 11 add fmt0 ("/></g>) diz nl
+  end
+} def
+/grafico {
+  15 1 0 resolver estatisticas
+  (<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460">) diz nl
+  (<rect width="820" height="460" fill="#efe8d5"/>) diz nl
+  (<rect x="34" y="34" width="752" height="392" fill="#f7f2e2" stroke="#999" stroke-width="1"/>) diz nl
+  22 22 18 0 marcaCorte   798 22 -18 0 marcaCorte
+  22 438 18 0 marcaCorte  798 438 -18 0 marcaCorte
+  22 22 0 18 marcaCorte   798 22 0 18 marcaCorte
+  22 438 0 -18 marcaCorte 798 438 0 -18 marcaCorte
+  410 20 registro 410 440 registro
+  % tira CMYK no topo da folha
+  (<g>) diz nl
+  (<rect x="600" y="48" width="36" height="12" fill="#00a3c8"/>) diz nl
+  (<rect x="638" y="48" width="36" height="12" fill="#d6006d"/>) diz nl
+  (<rect x="676" y="48" width="36" height="12" fill="#f2c200"/>) diz nl
+  (<rect x="714" y="48" width="36" height="12" fill="#222"/>) diz nl
+  (</g>) diz nl
+  (<text x="56" y="66" font-family="Georgia,serif" font-size="24" fill="#222">ARA 366 — prova de potencial</text>) diz nl
+  (<text x="56" y="86" font-family="monospace" font-size="11" fill="#555">O EQUILÍBRIO DESENHA · TOPO = 1 · LADOS = 0 · GRADE 15x15</text>) diz nl
+  % grade harmônica: célula de 18px, origem (56, 392) para baixo
+  1 1 GN {
+    /RI exch def
+    1 1 GN {
+      /RJ exch def
+      /RV RI RJ cel def
+      /IDX RV 10 mul floor cvi def
+      IDX 10 gt { /IDX 10 def } if
+      IDX 0 lt { /IDX 0 def } if
+      (<rect x=") diz 56 RJ 1 sub 18 mul add fmt0
+      (" y=") diz 392 RI 18 mul sub fmt0
+      (" width="18" height="18" fill=") diz paleta IDX get print
+      ("/>) diz nl
+    } for
+  } for
+  (<rect x="56" y="122" width="270" height="270" fill="none" stroke="#222" stroke-width="2"/>) diz nl
+  (<text x="56" y="414" font-family="monospace" font-size="11" fill="#333">harmônica discreta: centro = ) diz
+  ECENTRO fmt6 ( · magenta = perto de 1</text>) diz nl
+  % curva do núcleo de Poisson, eixos em (400..750, 122..392)
+  (<path d="M400 392 H750 M400 392 V122" stroke="#222" stroke-width="1.5" fill="none"/>) diz nl
+  (<path d="M400 347 H750" stroke="#bbb" stroke-width="1" stroke-dasharray="4 4"/>) diz nl
+  (<text x="742" y="343" font-family="monospace" font-size="11" fill="#555">1</text>) diz nl
+  (<text x="400" y="414" font-family="monospace" font-size="11" fill="#333">núcleo de Poisson P\(0.5, theta\), theta de -180 a 180 graus</text>) diz nl
+  (<polyline fill="none" stroke="#c1275a" stroke-width="2.5" points=") diz
+  -180 5 180 {
+    /GT exch def
+    400 GT 180 add 350 mul 360 div add fmt2 (,) diz
+    392 0.5 GT nucleoPoisson 45 mul sub fmt2 ( ) diz
+  } for
+  ("/>) diz nl
+  (<circle cx="575" cy=") diz 392 0.5 0 nucleoPoisson 45 mul sub fmt2
+  (" r="4" fill="#222"/>) diz nl
+  (<text x="584" y="252" font-family="monospace" font-size="12" fill="#222">P\(0.5, 0\) = 3</text>) diz nl
