@@ -1,0 +1,81 @@
+#!/bin/sh
+# Lançador do ARA 366 — Teoria do potencial em PostScript.
+# Acha o Ghostscript (gs) em $GS, ~/ghostscript-ara366 ou PATH.
+# O PostScript não recebe argv nem tem sockets: este lançador traduz
+# os argumentos para -sComando=/-sArgN= do Ghostscript, e o comando
+# serve usa o despachante Python em src/web.py, que só entrega as
+# respostas calculadas pelo núcleo PostScript (src/potencial.ps).
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+
+if [ "$1" = "serve" ]; then
+  shift
+  PORTA=3660
+  if [ "$1" = "--port" ] && [ -n "$2" ]; then PORTA="$2";
+  elif [ -n "$1" ]; then echo "Uso: ./bin/ara366 serve [--port 3660]" >&2; exit 1; fi
+  exec python3 "$DIR/src/web.py" "$PORTA"
+fi
+
+GS_BIN=""
+GS_EXTRA=""
+# candidatos a home: $HOME e dois níveis acima do projeto
+for h in ${HOME:-} "$(CDPATH= cd -- "$DIR/../.." && pwd)"; do
+  if [ -z "$GS_BIN" ] && [ -n "$h" ] && [ -x "$h/ghostscript-ara366/root/usr/bin/gs" ]; then
+    GS_BIN="$h/ghostscript-ara366/root/usr/bin/gs"
+    RAIZ_GS="$h/ghostscript-ara366/root"
+    LD_LIBRARY_PATH="$RAIZ_GS/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    export LD_LIBRARY_PATH
+    # versão extraída dos .debs: recursos e perfis ICC fora do prefixo
+    for v in "$RAIZ_GS"/usr/share/ghostscript/*/Resource/Init; do
+      [ -d "$v" ] || continue
+      BASE_GS=$(dirname "$(dirname "$v")")
+      GS_LIB="$BASE_GS/Resource/Init:$BASE_GS/lib:$BASE_GS/Resource"
+      export GS_LIB
+    done
+    if [ -d "$RAIZ_GS/usr/share/color/icc/ghostscript" ]; then
+      # a barra final é obrigatória para o Ghostscript achar os .icc
+      GS_EXTRA="-sICCProfilesDir=$RAIZ_GS/usr/share/color/icc/ghostscript/"
+    fi
+  fi
+done
+if [ -n "${GS:-}" ] && [ -x "$GS" ]; then
+  GS_BIN="$GS"
+  GS_EXTRA=""
+fi
+if [ -z "$GS_BIN" ] && command -v gs >/dev/null 2>&1; then
+  GS_BIN=$(command -v gs)
+fi
+if [ -z "$GS_BIN" ]; then
+  echo "Erro: gs (Ghostscript) não encontrado (procurei \$GS, ~/ghostscript-ara366 e PATH)." >&2
+  echo "Instale com: sudo apt-get install -y ghostscript" >&2
+  exit 1
+fi
+
+COMANDO=${1:-demo}
+if [ $# -gt 0 ]; then shift; fi
+
+# argumentos numéricos validados aqui (o núcleo confere os intervalos)
+ARGS366="$*"
+N=0
+for arg in "$@"; do
+  N=$((N + 1))
+  case "$arg" in
+    ''|*[!0-9.eE+-]*)
+      echo "Erro: argumento não numérico: $arg" >&2; exit 1 ;;
+  esac
+done
+if [ "$N" -gt 6 ]; then
+  echo "Erro: argumentos demais (máximo 6)." >&2; exit 1
+fi
+
+# monta -sArg1=... só para os argumentos dados (ausente = padrão
+# no núcleo); os parâmetros posicionais viram a linha do gs
+TOTAL=$N
+set -- "$GS_BIN" -q -dBATCH -dNOPAUSE -sDEVICE=nullpage $GS_EXTRA \
+  "-sComando=$COMANDO"
+# os argumentos originais foram consumidos acima; relê-los de ARGS366
+N=0
+for arg in $ARGS366; do
+  N=$((N + 1))
+  set -- "$@" "-sArg$N=$arg"
+done
+exec "$@" "$DIR/src/potencial.ps"
