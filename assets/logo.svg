@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300">
+<rect width="820" height="300" fill="#efe8d5"/>
+<rect x="30" y="30" width="760" height="240" fill="#f7f2e2" stroke="#999" stroke-width="1"/>
+<path d="M16 16 h20 M16 16 v20 M804 16 h-20 M804 16 v20 M16 284 h20 M16 284 v-20 M804 284 h-20 M804 284 v-20" stroke="#333" stroke-width="1" fill="none"/>
+<g stroke="#333" fill="none"><circle cx="410" cy="18" r="7"/><path d="M399 18 H421 M410 7 V29"/></g>
+<g>
+<rect x="620" y="48" width="34" height="12" fill="#00a3c8"/>
+<rect x="656" y="48" width="34" height="12" fill="#d6006d"/>
+<rect x="692" y="48" width="34" height="12" fill="#f2c200"/>
+<rect x="728" y="48" width="34" height="12" fill="#222"/>
+</g>
+<g fill="none" stroke-width="2">
+<circle cx="170" cy="150" r="92" stroke="#222"/>
+<circle cx="196" cy="150" r="66" stroke="#4a7fb0"/>
+<circle cx="214" cy="150" r="46" stroke="#7a4a92"/>
+<circle cx="226" cy="150" r="30" stroke="#a03a76"/>
+<circle cx="234" cy="150" r="17" stroke="#c1275a"/>
+</g>
+<circle cx="240" cy="150" r="5" fill="#222"/>
+<path d="M78 150 H262" stroke="#bbb" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="320" y="128" font-family="Georgia,serif" font-size="58" fill="#222">ARA 366</text>
+<text x="322" y="164" font-family="Georgia,serif" font-style="italic" font-size="24" fill="#444">O equilíbrio desenha</text>
+<text x="322" y="196" font-family="monospace" font-size="13" letter-spacing="2" fill="#555">TEORIA DO POTENCIAL EM POSTSCRIPT</text>
+<text x="322" y="222" font-family="monospace" font-size="11" fill="#777">PROVA DE PRELO · FOLHA 01 · ALLYXZS</text>
+</svg>
