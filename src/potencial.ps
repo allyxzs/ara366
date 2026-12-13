@@ -1,0 +1,279 @@
+%!PS-Adobe-3.0
+% ARA 366 — Teoria do potencial em PostScript
+% Linguagem principal: PostScript.
+% O equilíbrio desenha.  (c) 2026 allyxzs — licença MIT.
+%
+% Núcleo matemático inteiro em PostScript (Ghostscript): laplaciano
+% discreto, funções harmônicas por relaxação SOR, princípio do
+% máximo, valor médio, núcleo de Poisson do disco, função de Green,
+% capacidade, probabilidade de saída browniana e ruína do jogador.
+% O PostScript não tem sockets: bin/ara366 traduz os argumentos para
+% -sComando=/-sArgN= do Ghostscript e src/web.py é só o despachante
+% HTTP (valida parâmetros e entrega o que este núcleo calcula,
+% inclusive a página HTML e o grafico.svg).
+% Ressalva honesta: os reais do PostScript têm precisão simples
+% (~7 dígitos); as tolerâncias dos testes refletem isso.
+
+/PI 3.141592653589793 def
+/EULER 2.718281828459045 def
+/buf 128 string def
+
+/diz { print } def
+/nl { (\n) print } def
+/sair1 { flush //null 1 .quit } def
+/erro { (Erro: ) print print nl sair1 } def
+
+% ---- formatação decimal fixa (cvs só dá ~6 dígitos significativos)
+/fmt { % x casas --
+  12 dict begin
+    /casas exch def /x exch def
+    /esc 1 def casas { /esc esc 10 mul def } repeat
+    x 0 lt x abs esc mul 0.5 ge and { (-) print } if
+    /ax x abs def
+    /inteiro ax floor cvi def
+    /frac ax inteiro sub esc mul 0.5 add floor cvi def
+    frac esc eq { /inteiro inteiro 1 add def /frac 0 def } if
+    inteiro buf cvs print
+    casas 0 gt {
+      (.) print
+      /tmp frac def /dig 1 def
+      { tmp 10 lt { exit } if /tmp tmp 10 idiv def /dig dig 1 add def } loop
+      casas dig sub { (0) print } repeat
+      frac buf cvs print
+    } if
+  end
+} def
+/fmt6 { 6 fmt } def
+/fmt4 { 4 fmt } def
+/fmt2 { 2 fmt } def
+/fmt0 { 0 fmt } def
+/linha6 { exch print fmt6 nl } def   % (rótulo) valor --
+/linha0 { exch print fmt0 nl } def
+
+% ---- argumentos vindos do lançador (-sArg1=... -sArg6=...)
+/nomesArgs [/Arg1 /Arg2 /Arg3 /Arg4 /Arg5 /Arg6] def
+/argnum { % índice padrão -> valor
+  6 dict begin
+    /padrao exch def /idx exch def
+    systemdict nomesArgs idx 1 sub get known
+      { systemdict nomesArgs idx 1 sub get get cvr }
+      { padrao } ifelse
+  end
+} def
+/argint { argnum cvi } def
+
+% ---- funções elementares compostas
+/epow { EULER exch exp } def                 % e^x
+/powr { % a b -> a^b  (a > 0)
+  4 dict begin /b exch def /a exch def a ln b mul epow end
+} def
+/atan2graus { % y x -> ângulo em graus, (-180, 180]
+  atan dup 180 gt { 360 sub } if
+} def
+/hipot { % x y -> sqrt(x^2+y^2)
+  4 dict begin /y exch def /x exch def x x mul y y mul add sqrt end
+} def
+
+% ---- funções harmônicas clássicas e laplaciano discreto
+/uQuad { % x y -> x^2 - y^2
+  4 dict begin /y exch def /x exch def x x mul y y mul sub end
+} def
+/uExp { % x y -> e^x cos y
+  4 dict begin /y exch def /x exch def x epow y 180 mul PI div cos mul end
+} def
+/uLog { % x y -> ln r
+  hipot ln
+} def
+/lapDisc { % x y h /proc -> laplaciano de 5 pontos
+  8 dict begin
+    /f exch def /h exch def /y exch def /x exch def
+    x h add y f exec  x h sub y f exec add
+    x y h add f exec add  x y h sub f exec add
+    x y f exec 4 mul sub  h h mul div
+  end
+} def
+/mediaCirculo { % x y r /proc -> média numérica no círculo (720 pontos)
+  10 dict begin
+    /f exch def /r exch def /y exch def /x exch def /soma 0 def
+    0 1 719 {
+      /k exch def /t k 0.5 mul def
+      /soma soma x r t cos mul add y r t sin mul add f exec add def
+    } for
+    soma 720 div
+  end
+} def
+
+% ---- núcleo de Poisson do disco e extensão harmônica
+/nucleoPoisson { % r theta(graus) -> (1-r^2)/(1-2r cos theta+r^2)
+  6 dict begin
+    /t exch def /r exch def
+    1 r r mul sub
+    1 2 r mul t cos mul sub r r mul add
+    div
+  end
+} def
+/mediaNucleo { % r -> média de P(r,.) no círculo (deve ser 1)
+  6 dict begin
+    /r exch def /soma 0 def
+    0 1 719 { /k exch def /soma soma r k 0.5 mul nucleoPoisson add def } for
+    soma 720 div
+  end
+} def
+/extensaoCos { % r theta(graus) -> integral de Poisson de cos(phi)
+  8 dict begin
+    /t exch def /r exch def /soma 0 def
+    0 1 719 {
+      /k exch def /phi k 0.5 mul def
+      /soma soma r t phi sub nucleoPoisson phi cos mul add def
+    } for
+    soma 720 div
+  end
+} def
+
+% ---- função de Green do disco unitário e solução fundamental
+% G(z,w) = ln( |1-conj(w) z| / |z-w| ) >= 0, nula na fronteira.
+% (Convenção sem o fator 1/2pi; a fundamental Phi o carrega.)
+/greenDisco { % x y a b -> G(z,w), z=x+iy, w=a+ib
+  10 dict begin
+    /b exch def /a exch def /y exch def /x exch def
+    1 a x mul sub b y mul sub  dup mul
+    b x mul a y mul sub  dup mul add sqrt
+    x a sub y b sub hipot
+    div ln
+  end
+} def
+/fundamental { % distância -> -(1/2pi) ln d
+  ln PI 2 mul div neg
+} def
+/potDipolo { % x y -> potencial de +1 em (-0.5,0) e -1 em (0.5,0)
+  6 dict begin
+    /y exch def /x exch def
+    x 0.5 add y hipot fundamental
+    x 0.5 sub y hipot fundamental sub
+  end
+} def
+
+% ---- capacidade
+/capAnel { % a b -> capacidade do condensador a<r<b: 2pi/ln(b/a)
+  4 dict begin /b exch def /a exch def PI 2 mul b a div ln div end
+} def
+/potAnel { % a b r -> ln(r/a)/ln(b/a)  (0 em r=a, 1 em r=b)
+  6 dict begin
+    /r exch def /b exch def /a exch def
+    r a div ln b a div ln div
+  end
+} def
+
+% ---- saída browniana: medida harmônica do arco [-alfa, alfa]
+/probSaida { % r alfa(graus) -> probabilidade de sair pelo arco
+  6 dict begin
+    /alfa exch def /r exch def
+    alfa 180 div
+    2 PI div r alfa sin mul 1 r alfa cos mul sub atan2graus PI mul 180 div mul
+    add
+  end
+} def
+
+% ---- ruína do jogador (Browniano discreto em 1D)
+/probJogador { % i N p -> P(atingir N antes de 0)
+  8 dict begin
+    /p exch def /N exch def /i exch def
+    p 0.5 sub abs 0.000000001 lt
+      { i N div }
+      { /r 1 p sub p div def
+        1 r i powr sub 1 r N powr sub div }
+    ifelse
+  end
+} def
+/durJogador { % i N p -> duração esperada até absorção
+  8 dict begin
+    /p exch def /N exch def /i exch def
+    p 0.5 sub abs 0.000000001 lt
+      { i N i sub mul }
+      { /q 1 p sub def /r q p div def
+        i q p sub div
+        N q p sub div 1 r i powr sub mul 1 r N powr sub div sub }
+    ifelse
+  end
+} def
+
+% ---- autovalor discreto do laplaciano no quadrado (n x n interior)
+/lambda1 { % n -> 8 sin^2(pi/(2(n+1))) / h^2, h=1/(n+1)
+  4 dict begin
+    /n exch def
+    90 n 1 add div sin dup mul 8 mul n 1 add dup mul mul
+  end
+} def
+
+% ---- grade discreta: relaxação SOR (Gauss-Seidel acelerado)
+% Equação: u = média dos 4 vizinhos + fonte.  Harmônica: fonte=0 e
+% fronteira topo=1, demais lados 0.  Poisson -Delta u=1: fonte=h^2/4
+% e fronteira toda 0.  Grade (n+2)x(n+2), índices i (y) e j (x).
+/GN 15 def /G null def /GIT 0 def
+/EMAX 0 def /EMIN 0 def /ERES 0 def /ECENTRO 0 def
+/cel { % i j -> valor
+  exch GN 2 add mul add G exch get
+} def
+/porCel { % i j valor --
+  6 dict begin
+    /v exch def /j exch def /i exch def
+    G i GN 2 add mul j add v put
+  end
+} def
+/resolver { % n topo fonte --
+  /RFONTE exch def /RTOPO exch def /GN exch def
+  /G GN 2 add dup mul array def
+  0 1 G length 1 sub { /k exch def G k 0 put } for
+  0 1 GN 1 add { /j exch def GN 1 add j RTOPO porCel } for
+  /ROMEGA 2 1 180 GN 1 add div sin add div def
+  /GIT 0 def
+  {
+    /GIT GIT 1 add def
+    /RMAXD 0 def
+    1 1 GN {
+      /RI exch def
+      1 1 GN {
+        /RJ exch def
+        /RVELHO RI RJ cel def
+        /RALVO RI 1 sub RJ cel RI 1 add RJ cel add
+               RI RJ 1 sub cel add RI RJ 1 add cel add
+               4 div RFONTE add def
+        /RNOVO RVELHO ROMEGA RALVO RVELHO sub mul add def
+        RI RJ RNOVO porCel
+        RNOVO RVELHO sub abs RMAXD gt
+          { /RMAXD RNOVO RVELHO sub abs def } if
+      } for
+    } for
+    RMAXD 0.0000005 lt GIT 10000 ge or { exit } if
+  } loop
+} def
+/estatisticas { % -- (preenche EMAX EMIN ERES ECENTRO da grade atual)
+  /EMAX -1000000 def /EMIN 1000000 def /ERES 0 def
+  1 1 GN {
+    /RI exch def
+    1 1 GN {
+      /RJ exch def
+      /RV RI RJ cel def
+      RV EMAX gt { /EMAX RV def } if
+      RV EMIN lt { /EMIN RV def } if
+      /RRES RV
+        RI 1 sub RJ cel RI 1 add RJ cel add
+        RI RJ 1 sub cel add RI RJ 1 add cel add 4 div
+        RFONTE add sub abs def
+      RRES ERES gt { /ERES RRES def } if
+    } for
+  } for
+  /ECENTRO GN 1 add 2 idiv dup cel def
+} def
+/celXY { % x y -> valor no nó mais próximo (grade atual)
+  6 dict begin
+    /y exch def /x exch def
+    y GN 1 add mul 0.5 add floor cvi
+    x GN 1 add mul 0.5 add floor cvi
+    cel
+  end
+} def
+/validaGrade { % n -> n (ímpar, 3..31) ou erro
+  dup 3 lt 1 index 31 gt or 1 index 2 mod 0 eq or
+    { pop (grade n deve ser ímpar entre 3 e 31) erro } if
+} def
